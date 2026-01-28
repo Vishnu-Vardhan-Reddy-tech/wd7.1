@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+<head>
+   <title>Feedback Form</title>
+    <style>
+        form {
+            width: 420px;
+            margin: auto;
+            font-size: 20px;
+            background-color: antiquewhite;
+        }
+        h3 {
+            font-size: 32px;
+            color: rgb(188, 101, 53);
+        }
+    </style>
+</head>
+<body>
+<h3><center>Feedback Form</center></h3>
+<form onsubmit="return validateFeedback()">
+
+    <label>Name:</label><br>
+    <input type="text" id="name"><br>
+    <span style="color:red" id="nameError"></span><br><br>
+
+    <label>Email:</label><br>
+    <input type="text" id="email"><br>
+    <span style="color:red" id="emailError"></span><br><br>
+
+    <label>Branch:</label><br>
+    <input type="text" id="branch"><br>
+    <span style="color:red" id="branchError"></span><br><br>
+
+    <label>Faculty Name:</label><br>
+    <input type="text" id="faculty"><br>
+    <span style="color:red" id="facultyError"></span><br><br>
+
+    <label>Rating:</label><br>
+    <input type="radio" name="rating"> Excellent
+    <input type="radio" name="rating"> Good
+    <input type="radio" name="rating"> Average<br>
+    <span style="color:red" id="ratingError"></span><br><br>
+
+    <label>Feedback:</label><br>
+    <textarea id="feedback" rows="4" cols="45"></textarea><br>
+    <span style="color:red" id="feedbackError"></span><br><br>
+
+    <input type="checkbox" id="terms"> I accept Terms & Conditions<br>
+    <span style="color:red" id="termsError"></span><br><br>
+
+    <input type="submit" value="Submit">
+
+</form>
+
+<script>
+function validateFeedback() {
+
+    document.getElementById("nameError").innerHTML = "";
+    document.getElementById("emailError").innerHTML = "";
+    document.getElementById("branchError").innerHTML = "";
+    document.getElementById("facultyError").innerHTML = "";
+    document.getElementById("ratingError").innerHTML = "";
+    document.getElementById("feedbackError").innerHTML = "";
+    document.getElementById("termsError").innerHTML = "";
+
+    var name = document.getElementById("name").value;
+    var email = document.getElementById("email").value;
+    var branch = document.getElementById("branch").value;
+    var faculty = document.getElementById("faculty").value;
+    var feedback = document.getElementById("feedback").value;
+    var rating = document.querySelector('input[name="rating"]:checked');
+    var terms = document.getElementById("terms").checked;
+
+    var valid = true;
+    var nameRegex = /^[A-Za-z ]+$/;
+    var branchRegex = /^[A-Za-z ]{3,}$/;
+    var emailRegex = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+
+    if (name === "" || !nameRegex.test(name)) {
+        document.getElementById("nameError").innerHTML = "Enter valid name";
+        valid = false;
+    }
+    if (!emailRegex.test(email)) {
+        document.getElementById("emailError").innerHTML = "Enter valid email";
+        valid = false;
+    }
+    if (branch === "" || !branchRegex.test(branch)) {
+        document.getElementById("branchError").innerHTML = "Branch must have at least 3 letters";
+        valid = false;
+    }
+
+    if (faculty === "" || !nameRegex.test(faculty)) {
+        document.getElementById("facultyError").innerHTML = "Enter valid faculty name";
+        valid = false;
+    }
+    if (!rating) {
+        document.getElementById("ratingError").innerHTML = "Select rating";
+        valid = false;
+    }
+    if (feedback.length < 10) {
+        document.getElementById("feedbackError").innerHTML = "Minimum 10 characters required";
+        valid = false;
+    }
+    if (!terms) {
+        document.getElementById("termsError").innerHTML = "Accept terms";
+        valid = false;
+    }
+    if (valid) {
+        alert("Feedback Submitted Successfully!");
+    }
+    return valid;
+}
+</script>
+
+</body>
+</html>
